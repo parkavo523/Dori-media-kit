@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dori · Travel &amp; Stay Media Kit</title>
+<style>
+  :root{
+    --bg:#faf8f4;
+    --surface:#f2ede4;
+    --card:#ffffff;
+    --ink:#1b1d1b;
+    --ink-soft:#61645f;
+    --line:#e4ddd0;
+    --accent:#1e5645;
+    --accent-soft:#b97a49;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121412;
+      --surface:#1a1d1a;
+      --card:#1f231f;
+      --ink:#ece8df;
+      --ink-soft:#a2a69c;
+      --line:#2c312c;
+      --accent:#84cfb4;
+      --accent-soft:#dba071;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* Hero */
+  .hero{
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .hero-inner{
+    max-width:1040px;
+    margin:0 auto;
+    padding:36px 20px 40px;
+    display:grid;
+    gap:26px;
+    align-items:center;
+  }
+  .kicker{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:12px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Bodoni Moda',Georgia,serif;
+    font-weight:500;
+    font-size:clamp(34px,8vw,56px);
+    line-height:1.06;
+    letter-spacing:-.015em;
+    margin:0 0 12px;
+  }
+  .hero-lead{
+    font-size:15.5px;
+    color:var(--ink-soft);
+    margin:0 0 20px;
+    max-width:520px;
+  }
+  .hero-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+  .pill{
+    font-size:12px;
+    padding:5px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--ink-soft);
+    background:var(--card);
+  }
+  .hero-photo{
+    position:relative;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    aspect-ratio:4/3;
+    background:var(--card);
+  }
+  .hero-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .hero-cap{
+    position:absolute;
+    left:12px;
+    bottom:12px;
+    padding:5px 10px;
+    border-radius:999px;
+    font-size:11.5px;
+    color:#fff;
+    background:rgba(18,20,18,.62);
+    backdrop-filter:blur(6px);
+  }
+
+  /* Layout */
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 20px calc(60px + env(safe-area-inset-bottom));
+  }
+  section{
+    padding:42px 0 6px;
+  }
+  .sec-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+    margin-bottom:20px;
+  }
+  h2{
+    font-family:'Bodoni Moda',Georgia,serif;
+    font-weight:500;
+    font-size:clamp(22px,4.5vw,30px);
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .sec-tag{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:11.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* Editorial Gallery */
+  .gallery{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .shot{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .16s ease, border-color .16s ease;
+  }
+  .shot:hover{
+    border-color:var(--accent);
+  }
+  .shot-img{
+    position:relative;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    cursor:pointer;
+    background:var(--surface);
+  }
+  .shot-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .35s ease;
+  }
+  .shot:hover .shot-img img{
+    transform:scale(1.03);
+  }
+  .shot-badge{
+    position:absolute;
+    top:10px;
+    left:10px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:999px;
+    background:rgba(18,20,18,.68);
+    color:#fff;
+  }
+  .shot-body{
+    padding:14px 16px 15px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    flex:1;
+  }
+  .shot-body h3{
+    font-family:'Bodoni Moda',Georgia,serif;
+    font-weight:500;
+    font-size:17.5px;
+    line-height:1.25;
+    margin:0;
+  }
+  .shot-body p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .shot-link{
+    margin-top:auto;
+    padding-top:10px;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--accent);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+  }
+
+  /* Two-column editorial */
+  .two-col{
+    display:grid;
+    gap:16px;
+  }
+  .box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px;
+  }
+  .box h3{
+    font-family:'Bodoni Moda',Georgia,serif;
+    font-weight:500;
+    font-size:19px;
+    margin:0 0 8px;
+  }
+  .box p{
+    margin:0 0 10px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .box p:last-child{margin-bottom:0}
+
+  .deliverables{
+    display:grid;
+    gap:12px;
+  }
+  .deliv{
+    border-left:2.5px solid var(--accent);
+    padding:2px 0 2px 14px;
+  }
+  .deliv h4{
+    margin:0 0 3px;
+    font-size:15px;
+    font-weight:600;
+  }
+  .deliv p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  /* Contact */
+  .contact{
+    margin-top:42px;
+    padding:28px 22px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    display:grid;
+    gap:14px;
+  }
+  .contact h2{
+    font-size:26px;
+  }
+  .contact p{
+    margin:0;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:500;
+    text-decoration:none;
+    border:1px solid var(--line);
+    background:var(--card);
+  }
+  .btn.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  @media (prefers-color-scheme: dark){
+    .btn.primary{color:#101714}
+  }
+
+  footer{
+    margin-top:28px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* Lightbox */
+  .lb{
+    position:fixed;
+    inset:0;
+    background:rgba(12,14,12,.88);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+  }
+  .lb.open{display:flex}
+  .lb-inner{
+    max-width:760px;
+    width:100%;
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .lb-inner img{
+    width:100%;
+    max-height:70vh;
+    object-fit:contain;
+    background:#0c0e0c;
+  }
+  .lb-bar{
+    padding:14px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  .lb-bar span{font-size:14px;font-weight:500}
+  .lb-close{
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  @media (min-width:640px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .two-col{grid-template-columns:1fr 1fr}
+    .deliverables{grid-template-columns:repeat(2,1fr);gap:18px}
+  }
+  @media (min-width:900px){
+    .hero-inner{grid-template-columns:1.1fr .9fr;padding:52px 24px}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    .shot.wide{grid-column:span 2}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">Hospitality &amp; Travel Media Kit</p>
+      <h1>Dori · Travel,<br>Stays &amp; Spaces</h1>
+      <p class="hero-lead">
+        Seoul-based travel &amp; lifestyle creator writing honest, search-driven Korean guides
+        paired with editorial photography. Every feature is built around what travelers actually
+        experience—from room light and breakfast to transit and neighborhood atmosphere.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Boutique &amp; Luxury Stays</span>
+        <span class="pill">Editorial Photography</span>
+        <span class="pill">Naver Search-Indexed Guides</span>
+        <span class="pill">Seoul · Asia</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="images/lecollective_2.jpg" alt="Oceanfront suite view in Sokcho">
+      <span class="hero-cap">Le Collective Sokcho · Oceanfront Studio</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head">
+      <h2>Visual Storytelling</h2>
+      <span class="sec-tag">Selected Photography &amp; Reviews</span>
+    </div>
+    <div class="gallery">
+
+      <article class="shot wide">
+        <div class="shot-img" onclick="openLb('images/platt_2.jpg','Platt The One Sokcho · Residence Suite')">
+          <img src="images/platt_2.jpg" alt="Platt The One Sokcho sunlit hotel room">
+          <span class="shot-badge">Stay Review</span>
+        </div>
+        <div class="shot-body">
+          <h3>Platt The One Sokcho</h3>
+          <p>Warm minimalist residence suite review covering check-in flow, room details, parking, and nearby coastal walks.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224465952791" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/lecollective_2.jpg','Le Collective Sokcho · Oceanfront Window')">
+          <img src="images/lecollective_2.jpg" alt="Ocean view through hotel suite window">
+          <span class="shot-badge">Oceanfront Stay</span>
+        </div>
+        <div class="shot-body">
+          <h3>Le Collective Sokcho Beach</h3>
+          <p>Firsthand ocean-view studio feature with booking comparisons, beach access, and practical stay tips.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224184774715" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/shanghai_extra_1.jpg','Panlong Tiandi Water Town · Shanghai')">
+          <img src="images/shanghai_extra_1.jpg" alt="Panlong Tiandi canal and historic architecture">
+          <span class="shot-badge">Travel Guide</span>
+        </div>
+        <div class="shot-body">
+          <h3>Shanghai 4-Day Itinerary</h3>
+          <p>Complete route connecting Central Hotel Nanjing Road, Panlong Tiandi, The Bund, and Disney Resort.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224505195875" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/shanghai_2.jpg','Nanjing Road at Dusk · Shanghai')">
+          <img src="images/shanghai_2.jpg" alt="Nanjing Road pedestrian street at dusk">
+          <span class="shot-badge">Cityscape</span>
+        </div>
+        <div class="shot-body">
+          <h3>Nanjing Road &amp; The Bund</h3>
+          <p>Evening atmosphere, dining waits, and walkable hotel-area highlights for Korean independent travelers.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224505195875" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/namsan_1.jpg','Starbucks Namsan Hanok · Seoul')">
+          <img src="images/namsan_1.jpg" alt="Starbucks Namsan Hanok store entrance">
+          <span class="shot-badge">Space &amp; Cafe</span>
+        </div>
+        <div class="shot-body">
+          <h3>Starbucks Namsan Hanok</h3>
+          <p>Architectural details, seasonal drinks, and interior mood in one of Seoul’s signature heritage spaces.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224500004215" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/shanghai_extra_4.jpg','Starbucks Reserve Roastery · Shanghai')">
+          <img src="images/shanghai_extra_4.jpg" alt="Copper coffee roaster inside Shanghai Roastery">
+          <span class="shot-badge">F&amp;B Space</span>
+        </div>
+        <div class="shot-body">
+          <h3>Shanghai Reserve Roastery</h3>
+          <p>Craft coffee experience and spatial storytelling highlighting signature drinks and design details.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224505195875" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/darakhyu_2.jpg','Darakhyu Capsule Hotel · Incheon Airport')">
+          <img src="images/darakhyu_2.jpg" alt="Darakhyu Capsule Hotel room interior">
+          <span class="shot-badge">Airport Stay</span>
+        </div>
+        <div class="shot-body">
+          <h3>Darakhyu Capsule Hotel</h3>
+          <p>Pre-flight overnight review covering room layout, shower facilities, and early-morning transit.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224354216150" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/sky63_1.jpg','63 Sky Picnic Observatory · Seoul')">
+          <img src="images/sky63_1.jpg" alt="63 Sky Picnic night skyline reflection">
+          <span class="shot-badge">Observatory</span>
+        </div>
+        <div class="shot-body">
+          <h3>63 Sky Picnic, Yeouido</h3>
+          <p>Night skyline photography, ticket tips, and indoor exhibition highlights overlooking the Han River.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224463581289" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-img" onclick="openLb('images/seouldal_1.jpg','Seoul Dal Hot Air Balloon · Yeouido')">
+          <img src="images/seouldal_1.jpg" alt="Seoul Dal tethered balloon at sunset">
+          <span class="shot-badge">Experience</span>
+        </div>
+        <div class="shot-body">
+          <h3>Seoul Dal Balloon Experience</h3>
+          <p>Golden-hour sightseeing guide with on-site ticketing, operating hours, and sunset timing tips.</p>
+          <a class="shot-link" href="https://m.blog.naver.com/parkavo523/224487493659" target="_blank" rel="noopener">Read full Korean post →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Editorial Approach</h2>
+      <span class="sec-tag">About Dori</span>
+    </div>
+    <div class="two-col">
+      <div class="box">
+        <h3>Authentic, Search-First Storytelling</h3>
+        <p>
+          I write only about places I have personally experienced. Instead of generic ad copy,
+          each post answers what Korean travelers actually search for before booking—room light,
+          bedding comfort, breakfast timing, transit from the airport, and nearby dining.
+        </p>
+        <p>
+          Because Naver Blog is Korea’s primary travel search engine, well-structured guides
+          continue bringing organic readers and booking inquiries long after publication.
+        </p>
+      </div>
+      <div class="box">
+        <h3>Cross-Channel Expansion</h3>
+        <p>
+          Alongside my Korean travel blog <b>Doritos | Dori</b>, I am developing an English-language
+          K-travel &amp; lifestyle channel, <b>Lucy | Your Korean Bestie</b>.
+        </p>
+        <p>
+          Hotels and hospitality brands can partner for Korean Naver Blog features as well as
+          bilingual visual storytelling tailored for Asian and global travelers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Collaboration Deliverables</h2>
+      <span class="sec-tag">What You Receive</span>
+    </div>
+    <div class="deliverables">
+      <div class="deliv">
+        <h4>20+ Curated High-Res Photos</h4>
+        <p>Original photography of guest rooms, morning light, breakfast, pool &amp; lounge, and surrounding neighborhood.</p>
+      </div>
+      <div class="deliv">
+        <h4>In-Depth Korean Review (1,300+ chars)</h4>
+        <p>Detailed, honest article covering check-in, amenities, dining, and practical traveler tips.</p>
+      </div>
+      <div class="deliv">
+        <h4>Naver SEO &amp; Keyword Placement</h4>
+        <p>Structured titles, subheadings, and tags designed to rank for high-intent Korean hotel searches.</p>
+      </div>
+      <div class="deliv">
+        <h4>Direct Booking Links &amp; Report</h4>
+        <p>Official website or booking links embedded in the post, with published URL and performance screenshots shared afterward.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <h2>Let’s Collaborate</h2>
+    <p>Open for hotel stays, boutique resorts, dining, and destination media partnerships.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:parkavo523@naver.com">parkavo523@naver.com</a>
+      <a class="btn" href="https://m.blog.naver.com/parkavo523" target="_blank" rel="noopener">Naver Blog (Mobile)</a>
+      <a class="btn" href="https://blog.naver.com/parkavo523" target="_blank" rel="noopener">Naver Blog (PC)</a>
+    </div>
+  </div>
+
+  <footer>Dori · Doritos Travel &amp; Stay Media Kit · Seoul, South Korea</footer>
+</main>
+
+<div class="lb" id="lb" onclick="closeLb()">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-bar">
+      <span id="lb-cap"></span>
+      <button class="lb-close" onclick="closeLb()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openLb(src, cap){
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = cap;
+    document.getElementById('lb').classList.add('open');
+  }
+  function closeLb(){
+    document.getElementById('lb').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
